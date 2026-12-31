@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emmanuel Joshua | Software Engineer &amp; AI Platform Builder</title>
-  <meta name="description" content="Emmanuel Joshua is a Software Development Engineer II at Amazon, building AI platforms, agentic solutions, security automation, and reliable cloud systems.">
-  <meta property="og:title" content="Emmanuel Joshua | Software Engineer &amp; AI Platform Builder">
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#030303">
+<title>Emmanuel Joshua — AI platforms & security engineering</title>
+<meta property="og:title" content="Emmanuel Joshua — AI platforms & security engineering">
   <meta property="og:description" content="Software engineer building AI platforms, agentic solutions, security automation, and reliable cloud systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://itsemmanuel.com/">
@@ -14,533 +11,56 @@
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Emmanuel Joshua - Software Engineer and AI Builder">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emmanuel Joshua | Software Engineer &amp; AI Platform Builder">
+  <meta name="twitter:title" content="Emmanuel Joshua — AI platforms & security engineering">
   <meta name="twitter:description" content="Software engineer building AI platforms, agentic solutions, security automation, and reliable cloud systems.">
   <meta name="twitter:image" content="https://itsemmanuel.com/assets/img/portfolio-feature.jpg">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="assets/img/emmanuel-hero.webp" media="(min-width: 601px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/emmanuel-hero-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="assets/css/style.css?v=20260918-5" rel="stylesheet">
-</head>
-<body>
-  <canvas id="bg-particles" aria-hidden="true"></canvas>
-  <div id="cursor-glow" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
+<meta name="description" content="Software engineer in Austin building AI platforms, incident response tools and independent products.">
+<link rel="icon" href="ej/favicon.svg"><link rel="preload" href="ej/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header id="top"><div class="wrap">
+<img class="hero" src="ej/1.webp" alt="Emmanuel Joshua" fetchpriority="high">
+<nav id="hero"><a href="#top"><img class="brand" src="ej/brand.svg" alt="Emmanuel Joshua homepage"></a>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button>
+<div id="links"><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="research.html">Research</a><a href="press.html">Press</a><a href="recognition.html">Recognition</a><a href="#about">About</a><a target="_blank" rel="noopener noreferrer" class="arrow" href="assets/resume.pdf">Résumé</a></div></nav>
+<div class="intro"><h1>Build what<br><span>matters.</span></h1>
+<p class="position">Software Engineer II at Amazon · Austin, TX<br>I build AI platforms and security tools.</p>
+<div class="actions"><a class="pill" href="#work">View work <span>↓</span></a><a class="arrow" href="#contact">Get in touch</a></div></div></div></header>
+<main id="main">
+<section id="work" class="wrap"><div id="projects" class="bar"><h2>Selected work</h2><small class="wide">Independent projects</small></div>
+<article><div><small>01　/　Audio learning</small><h3>EchoFocus</h3>
+<p>I wanted to study away from my desk.<br>EchoFocus reads my notes aloud and<br>highlights each line as I listen.</p>
+<a target="_blank" rel="noopener noreferrer" class="pill arrow" href="https://echofocus.vercel.app">Try EchoFocus</a></div>
+<div class="player" role="group" aria-label="EchoFocus speech demo">
+<div class="player-head"><b><svg viewBox="0 0 34 36" aria-hidden="true"><path stroke="#ff4037" stroke-width="4" stroke-linecap="round" d="M3 14v8M10 8v20M17 3v30M24 10v16M31 15v6"/></svg>EchoFocus</b>Study session</div>
+<svg id="wave" viewBox="0 0 670 150" aria-hidden="true"></svg>
+<div class="controls"><button id="play" aria-label="Play sample">▶</button><span id="clock">04:34</span><span class="length">/ 10:00</span><button id="rate" aria-label="Change playback speed">1.25×</button></div>
+<div id="line">An agent can <u>pause</u> and ask for approval.</div></div></article>
+<article><div><small>02　/　Personal style</small><h3>AskZar</h3>
+<p>My wife helps me pick outfits. I built AskZar<br>to see how pieces in my closet look together<br>before I try them on.</p>
+<a target="_blank" rel="noopener noreferrer" class="pill arrow" href="https://askzar.vercel.app">Try AskZar</a></div>
+<figure><img src="ej/outfits.webp" alt="Two outfits from AskZar" loading="lazy"><figcaption>Outfit preview</figcaption></figure></article>
+<article><div><small>03　/　In development</small><h3>Agentic Automation Platform</h3>
+<p>When should an agent stop and ask?<br>I’m building a workflow that lets it gather<br>evidence and wait for a person to approve<br>the next step.</p><a class="pill arrow" href="projects.html#automation">Walk through the design</a></div>
+<img src="ej/2.webp" alt="Emmanuel beside an architecture sketch" loading="lazy"></article></section>
+<section id="experience"><div class="wrap"><div class="bar"><h2>Engineering impact</h2><a target="_blank" rel="noopener noreferrer" class="wide arrow" href="assets/resume.pdf">Full résumé</a></div>
+<div class="metrics"><div><strong>90%+</strong>less time tuning detectors<br>during alert surges</div><div><strong>90%+</strong>less time writing<br>batch detections</div><div><strong>60%+</strong>lower latency for<br>investigation queries</div></div>
+<div class="role"><img src="ej/5.webp" alt="Emmanuel at his desk" loading="lazy"><div><small>Amazon　/　Austin, TX</small><h3>Software Engineer&nbsp;II</h3><p>I built an AI agent to help on-call engineers investigate incidents. It gathers evidence and recommends a next step. Engineers approve consequential actions.</p><div class="actions"><a class="pill arrow" href="experience.html">Full experience</a><a target="_blank" rel="noopener noreferrer" class="small arrow" href="assets/resume.pdf">Résumé</a></div></div></div></div></section>
+<section class="wrap cases"><h2>Engineering case studies</h2>
+<div class="story"><h3>AI-assisted incident investigation</h3><p>I tested the agent’s recommendations against past incidents to see how closely they matched the actions engineers took.</p></div><div class="story"><h3>Managing a surge in alerts</h3><p>I led the design and delivery of a distributed rate limiter that cut detector tuning time by over 90% during alert surges.</p></div><div class="story"><h3>Speeding up rule validation</h3><p>I built guided authoring, peer review and bulk editing for detection rules. Validation went from minutes to seconds.</p></div><a class="pill arrow" href="projects.html#engineering">All 10 case studies</a></section>
+<section id="research" class="wrap"><h2>Research &amp; writing</h2><div class="research" id="writing"><img class="wide" loading="lazy" src="ej/3.webp" alt="Emmanuel in a modern atrium"><div>
+<a target="_blank" rel="noopener noreferrer" class="entry arrow" href="https://medium.com/@iamemmanueljoshua/building-echofocus-designing-an-ai-product-around-understanding-not-just-processing-f51b7d20d4ef"><b>Building EchoFocus: Designing an AI Product Around Understanding, Not Just Processing</b><span>Sep 2026 · 6 min read</span></a><a target="_blank" rel="noopener noreferrer" class="entry arrow" href="https://medium.com/@iamemmanueljoshua/i-tried-writing-a-detection-and-accidentally-uncovered-my-own-ignorance-01ecd6bb6703"><b>Writing a Detection Broke My Brain (And Made Me Respect Security Engineers Forever)</b><span>May 2025 · 3 min read · 50 claps</span></a><a target="_blank" rel="noopener noreferrer" class="entry arrow" href="https://medium.com/@iamemmanueljoshua/why-i-built-a-rate-limiter-lessons-from-alert-chaos-c0bf063cc2bd"><b>Why I Built a Rate Limiter: Lessons From Alert Chaos</b><span>Apr 2025 · 3 min read</span></a><a target="_blank" rel="noopener noreferrer" class="entry arrow" href="https://medium.com/@iamemmanueljoshua/my-on-call-week-from-dreading-it-to-owning-it-8a4baccba19d"><b>My On-Call Week: From Dreading It to Owning It</b><span>Feb 2025 · 3 min read · 144 claps</span></a><div class="quick"><a href="writing.html">10 articles</a><a target="_blank" rel="noopener noreferrer" href="https://medium.com/@iamemmanueljoshua">Medium</a></div></div></div><div class="shelf" id="publications"><a class="entry arrow" href="research.html"><b>3 papers</b><span>Security automation and digital identity</span></a><a class="entry arrow" id="press" href="press.html"><b>5 features</b><span>Interviews and guest articles</span></a><a class="entry arrow" href="recognition.html"><b>Recognition</b><span>Awards, judging and memberships</span></a></div></section>
+<section id="about"><div class="wrap"><h2>About me</h2><img src="ej/4.webp" loading="lazy" alt="Studio portrait of Emmanuel">
+<p>I’m Emmanuel Joshua. I build AI tools for<br>security engineers at Amazon.</p><p>I care about how agents use tools, how we<br>test their decisions and when they should<br>stop and ask a person for approval.</p>
+<ul><li><a href="writing.html" class="arrow">10+ technical articles</a></li><li><a href="research.html" class="arrow">3 peer-reviewed publications</a></li><li><a href="projects.html" class="arrow">13 engineering projects</a></li></ul></div></section>
+<section class="wrap background" id="focus"><h2>Background</h2>
+<a target="_blank" rel="noopener noreferrer" id="certifications" class="row arrow" href="https://cp.certmetrics.com/amazon/en/public/verify/credential/0cdc186e529a4797946c9c6f597f3992">AWS Certified AI Practitioner<span>Issued Dec 2026 · Expires Dec 2029 · Verify credential</span></a>
+<div class="row">Education &amp; languages<span>MS in Computer Science, UT Austin (machine learning and AI, in progress) · BS in Computer Science, Texas Southern University · English and Igbo</span></div><div class="row">Expertise &amp; tools<span>
+          Python · TypeScript / JavaScript · AWS · APIs · Distributed systems · Large language models · Agentic AI development · LLM evaluation · AI safety · Security automation · Incident response</span></div></section>
+</main>
+<footer id="contact" tabindex="-1"><div class="wrap"><img src="ej/6.webp" class="wide" alt="" loading="lazy"><h2><a class="arrow" href="mailto:iamemmanueljoshua@gmail.com">Get in touch</a></h2><a href="mailto:iamemmanueljoshua@gmail.com">iamemmanueljoshua@gmail.com</a>
+<div class="actions" role="group" aria-label="Profiles and résumé"><a target="_blank" rel="noopener noreferrer" class="arrow" href="https://www.linkedin.com/in/iamemmanueljoshua/">LinkedIn</a><a target="_blank" rel="noopener noreferrer" class="arrow" href="https://github.com/iamemmanueljoshua">GitHub</a><a target="_blank" rel="noopener noreferrer" class="arrow" href="assets/resume.pdf">Résumé</a></div>
+<div class="quick"><a target="_blank" rel="noopener noreferrer" href="https://medium.com/@iamemmanueljoshua">Medium</a><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?hl=en&amp;user=wsowYJ4AAAAJ">Google Scholar</a><a target="_blank" rel="noopener noreferrer" href="https://www.researchgate.net/profile/Emmanuel-Joshua-5">ResearchGate</a></div><div class="bar">© Emmanuel Joshua · Austin, TX<button id="theme" aria-pressed="false">Dark mode</button><a href="#top">Back to top ↑</a></div></div></footer>
 
-  <header id="header">
-    <nav id="navbar" class="navbar">
-      <div class="container navbar-inner">
-        <a href="#hero" class="logo"><span class="logo-mark">&lt;<span class="logo-e">E</span>/&gt;</span> emmanuel<span class="cursor">_</span></a>
-        <ul id="nav-menu" class="nav-menu">
-          <li><a href="#about" class="nav-link">01. about</a></li>
-          <li><a href="#experience" class="nav-link">02. experience</a></li>
-          <li><a href="#projects" class="nav-link">03. projects</a></li>
-          <li><a href="#publications" class="nav-link">04. publications</a></li>
-          <li><a href="#writing" class="nav-link">05. writing</a></li>
-          <li><a href="#press" class="nav-link">06. press</a></li>
-          <li><a href="#focus" class="nav-link">07. focus</a></li>
-          <li><a href="#contact" class="nav-link">08. contact</a></li>
-          <li>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">
-              <span class="theme-icon-dark">&#9789;</span><span class="theme-icon-light">&#9788;</span>
-            </button>
-          </li>
-        </ul>
-        <div class="navbar-actions">
-          <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section id="hero" class="hero">
-      <picture class="hero-picture">
-        <source media="(max-width: 600px)" srcset="assets/img/emmanuel-hero-mobile.webp">
-        <img
-          src="assets/img/emmanuel-hero.webp"
-          alt="Emmanuel Joshua in a modern workspace"
-          class="hero-media"
-          width="1920"
-          height="1080"
-          fetchpriority="high"
-          decoding="async"
-        >
-      </picture>
-      <div class="container hero-content">
-        <p class="prompt">emmanuel@dev:~$ whoami</p>
-        <p class="mobile-eyebrow">Software Engineer <span aria-hidden="true">&middot;</span> AI Builder</p>
-        <h1><span class="desktop-intro">I'm </span>Emmanuel<span class="mobile-surname"> Joshua</span><span class="cursor">_</span></h1>
-        <p class="hero-role hero-role-desktop">A <span id="typed-role" class="typed-role"></span></p>
-        <p class="hero-role-mobile">Software Engineer building AI platforms and agentic solutions.</p>
-        <p class="hero-summary">
-          <span class="hero-summary-desktop">I build AI-powered tools, agentic workflows, and cloud platforms that help engineers solve real operational and security problems.</span>
-          <span class="hero-summary-mobile">AI platforms, agentic workflows, security automation, and reliable cloud systems.</span>
-        </p>
-        <div class="hero-proof" aria-label="Core strengths">
-          <span>AI platform engineering</span>
-          <span>Agentic solutions</span>
-          <span>Security automation</span>
-          <span>AWS backend systems</span>
-        </div>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View projects</a>
-          <a href="https://echofocus.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost hero-echo-cta">Try EchoFocus</a>
-          <a href="#contact" class="btn btn-ghost">Contact</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container reveal">
-        <p class="section-label">01. about</p>
-        <div class="section-title"><h2>I build software and AI products that hold up in real environments.</h2></div>
-        <div class="about-flow">
-          <img
-            src="assets/img/emmanuel-about.webp"
-            srcset="assets/img/emmanuel-about-800.webp 800w, assets/img/emmanuel-about.webp 1600w"
-            sizes="(max-width: 600px) calc(100vw - 2.5rem), 200px"
-            alt="Emmanuel Joshua, software engineer and AI product builder"
-            class="about-photo"
-            width="1600"
-            height="2000"
-            loading="lazy"
-            decoding="async"
-          >
-          <p class="lede">
-            I'm a Software Development Engineer II at Amazon. I build software and AI systems that help
-            security engineers detect threats, investigate incidents, and operate distributed systems
-            more effectively. My work spans agentic automation, cloud-native services, event processing,
-            reliability, and developer tooling.
-          </p>
-          <p class="lede about-paragraph">
-            My focus is AI platform and solutions engineering. I'm especially interested in how agents use
-            tools, how we evaluate their output, and how we keep engineers in control of consequential
-            actions. Outside of work, I build independent products such as EchoFocus and AskZar.
-          </p>
-          <p class="lede about-paragraph">
-            I'm completing an MS in Computer Science at UT Austin with a Machine Learning and AI
-            focus. I'm most interested in the engineering that makes intelligent software reliable,
-            observable, and useful in production.
-          </p>
-          <div class="tag-row">
-            <span class="tag">MS Computer Science - ML/AI, UT Austin (in progress)</span>
-            <span class="tag">BS Computer Science, Texas Southern University</span>
-            <span class="tag"><a href="#certifications">AWS Certified AI Practitioner</a></span>
-            <span class="tag magenta">Speaks English &amp; Igbo</span>
-          </div>
-          <div class="stat-row">
-            <div class="stat">
-              <p class="stat-value">10+</p>
-              <p class="stat-label">published technical articles</p>
-            </div>
-            <div class="stat">
-              <p class="stat-value">3</p>
-              <p class="stat-label">peer-reviewed publications</p>
-            </div>
-            <div class="stat">
-              <p class="stat-value">13</p>
-              <p class="stat-label">selected engineering projects</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="experience" class="section section-alt">
-      <div class="container reveal">
-        <p class="section-label">02. experience</p>
-        <div class="section-title"><h2>Experience</h2></div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <p class="timeline-role">Software Development Engineer II <span class="timeline-current">current</span></p>
-            <p class="timeline-org">Amazon - Security Engineering, Austin, TX</p>
-            <p class="timeline-date">Sep 2025 - Present</p>
-            <ul class="timeline-list">
-              <li>Built and deployed AI-powered incident investigation tools that analyze operational evidence, recommend next steps, and assist engineers with on-call triage.</li>
-              <li>Designed agentic workflows with human-in-the-loop approvals, tool integrations, safety guardrails, and evaluation against historical incidents.</li>
-              <li>Led end-to-end integration of real-time security event correlation and incident response workflows, with production validation.</li>
-              <li>Developed cloud-native backend services, APIs, event-driven systems, developer SDKs, CLI tooling, and application runtime prototypes.</li>
-              <li>Improved self-service telemetry onboarding, detection provisioning, and data-processing performance for security workflows.</li>
-              <li>Delivered alert-noise safeguards and operational reliability improvements, and coordinated cross-team vulnerability remediation.</li>
-              <li>Prototyped automated engineering quality checks and mentored software engineering interns.</li>
-            </ul>
-          </div>
-          <div class="timeline-item">
-            <p class="timeline-role">Software Development Engineer I</p>
-            <p class="timeline-org">Amazon - Security Engineering, Austin, TX</p>
-            <p class="timeline-date">Aug 2023 - Sep 2025</p>
-            <ul class="timeline-list">
-              <li>Led design and delivery of a distributed alert rate limiter, reducing detector tuning time during alert surges by over 90%.</li>
-              <li>Designed and delivered cloud cost and latency analytics, enabling self-service cost attribution and six-figure annualized savings through optimization.</li>
-              <li>Built guided streaming and batch detection authoring, peer-review controls, rule validation, and bulk configuration tools. Cut batch authoring time by over 90% and validation from minutes to seconds; contributed to a roughly 40% shorter detection delivery cycle.</li>
-              <li>Improved investigation query latency by more than 60% and eliminated a recurring pipeline incident category over the measured period.</li>
-              <li>Co-developed an award-winning AI-assisted detection prototype and delivered more than a dozen post-launch improvements.</li>
-            </ul>
-          </div>
-          <div class="timeline-item">
-            <p class="timeline-role">Software Developer</p>
-            <p class="timeline-org">Meneses Law</p>
-            <p class="timeline-date">Feb 2023 - Aug 2023</p>
-            <ul class="timeline-list">
-              <li>Contributed full-stack software engineering work supporting a legal-services organization.</li>
-            </ul>
-          </div>
-          <div class="timeline-item">
-            <p class="timeline-role">Software Development Engineer Intern</p>
-            <p class="timeline-org">Amazon, Austin, TX</p>
-            <p class="timeline-date">May 2022 - Aug 2022</p>
-            <ul class="timeline-list">
-              <li>Developed an account-level filtering detection feature, improving data retrieval, processing, and confidentiality management, reducing costs.</li>
-              <li>Implemented risk management procedures using metrics and alarms.</li>
-              <li>Wrote and integrated 20+ unit tests, achieving 97%+ test coverage.</li>
-              <li>Optimized detection features, improving system efficiency and scalability.</li>
-            </ul>
-          </div>
-          <div class="timeline-item">
-            <p class="timeline-role">Team Lead, Undergraduate Researcher</p>
-            <p class="timeline-org">National Science Foundation CREST Center, Texas Southern University</p>
-            <p class="timeline-date">Aug 2021 - Dec 2022</p>
-            <ul class="timeline-list">
-              <li>Developed and implemented a user-friendly interface for remotely controlling mobile robot agents (camera, joystick, keys, location tracking).</li>
-              <li>Authored a comprehensive training manual for new team members.</li>
-              <li>Led and managed a team of three members, optimizing robot agent operations.</li>
-            </ul>
-          </div>
-          <div class="timeline-item">
-            <p class="timeline-role">REU RENEW Intern</p>
-            <p class="timeline-org">Rice University, Houston, TX</p>
-            <p class="timeline-date">May 2021 - Aug 2021</p>
-            <ul class="timeline-list">
-              <li>Conducted hardware testing on Agora, a real-time massive-MIMO baseband processing system, using a queue-based master-worker model.</li>
-              <li>Integrated Google Benchmark with Agora to improve testing accuracy and performance evaluation on the Falcon server.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="projects" class="section">
-      <div class="container reveal">
-        <p class="section-label">03. projects</p>
-        <div class="section-title"><h2>Projects</h2></div>
-        <p class="lede section-intro">
-          Selected professional work and independent products I've built outside of work.
-        </p>
-        <h3 class="subsection-label">Independent products and projects</h3>
-        <div class="card-grid project-grid">
-          <a class="card project-card featured-project" href="https://echofocus.vercel.app" target="_blank" rel="noopener" aria-label="Try EchoFocus">
-            <span class="card-eyebrow">Featured live product</span>
-            <p class="card-title">EchoFocus</p>
-            <p class="card-meta">Full-stack AI product - live at echofocus.vercel.app</p>
-            <p class="card-body">Audio-first AI learning and productivity tool that turns text, files, photos, and live recordings into synchronized playback, transcripts, AI summaries, and searchable history.</p>
-            <span class="card-link">Try EchoFocus -></span>
-          </a>
-          <a class="card project-card" href="https://askzar.vercel.app" target="_blank" rel="noopener" aria-label="Explore AskZar, an early wardrobe app">
-            <span class="card-eyebrow">AI wardrobe · early product</span>
-            <p class="card-title">AskZar</p>
-            <p class="card-meta">Full-stack AI product · React, TypeScript and Supabase</p>
-            <p class="card-body">A phone-first wardrobe app inspired by the everyday help my wife gives me choosing outfits. Organize clothing photos, combine pieces you own, and generate approximate outfit previews through an in-app AI service.</p>
-            <span class="card-link">Explore AskZar -&gt;</span>
-          </a>
-          <div class="card project-card">
-            <span class="card-eyebrow">Agentic systems</span>
-            <p class="card-title">Agentic Automation Platform</p>
-            <p class="card-meta">Independent project - 2026, in progress</p>
-            <p class="card-body">Reusable automation core combining LLM-backed reasoning, deterministic workflows, human review points, and external tool integrations so new capabilities can share the same operating layer.</p>
-          </div>
-        </div>
-        <h3 class="subsection-label">Selected professional work</h3>
-        <div class="card-grid project-grid">
-          <article class="card project-card">
-            <span class="card-eyebrow">Applied AI · deployed</span>
-            <h4 class="card-title">AI-Assisted Incident Investigation</h4>
-            <p class="card-meta">Professional work · AI agents and incident response</p>
-            <p class="card-body">Built and deployed an agent that helps on-call engineers investigate incidents, gather operational evidence, and recommend next steps. Evaluated recommendations against historical incidents and designed human approval for consequential actions.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">Security engineering · production integration</span>
-            <h4 class="card-title">Real-Time Security Event Correlation</h4>
-            <p class="card-meta">Professional work · event-driven systems and response</p>
-            <p class="card-body">Led integration work connecting real-time security event correlation with incident response workflows. Validated aggregation behavior in production to support more actionable investigations.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">Platform engineering</span>
-            <h4 class="card-title">Detection and Telemetry Platform</h4>
-            <p class="card-meta">Professional work · cloud services and APIs</p>
-            <p class="card-body">Contributed to a new detection platform and delivered self-service telemetry onboarding and detection provisioning capabilities, helping teams integrate and operate security workflows more effectively.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">Reliability engineering</span>
-            <h4 class="card-title">Alert Noise and Operational Reliability</h4>
-            <p class="card-meta">Professional work · safeguards and observability</p>
-            <p class="card-body">Led delivery of distributed alert rate limiting, reducing detector tuning time during alert surges by over 90%. Improved investigation query latency by more than 60% and eliminated a recurring pipeline incident category over the measured period.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">Cloud platform engineering</span>
-            <h4 class="card-title">Cloud Cost and Latency Analytics</h4>
-            <p class="card-meta">Professional work · cloud data and analytics</p>
-            <p class="card-body">Designed and delivered cloud cost attribution and latency reporting with self-service analytics, enabling six-figure annualized savings through optimization. The reusable design became a foundation for later analytics work.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">Developer platform engineering</span>
-            <h4 class="card-title">Detection Authoring and Validation</h4>
-            <p class="card-meta">Professional work · developer experience</p>
-            <p class="card-body">Built guided streaming and batch authoring, peer-review controls, validation, and bulk editing. Reduced batch authoring time by over 90%, validation from minutes to seconds, and contributed to a roughly 40% shorter detection delivery cycle.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">AI platform engineering · prototypes</span>
-            <h4 class="card-title">Agent Tooling and Application Runtime</h4>
-            <p class="card-meta">Professional work · developer experience</p>
-            <p class="card-body">Contributed to developer SDKs, CLI tooling, tool integration components, and application runtime prototypes to make agentic and AI-enabled applications easier to develop and operate.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">Security engineering</span>
-            <h4 class="card-title">Cross-Team Security Remediation</h4>
-            <p class="card-meta">Professional work · risk and reliability</p>
-            <p class="card-body">Coordinated vulnerability remediation across engineering teams and contributed to security-focused reliability improvements.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">Engineering enablement · prototypes</span>
-            <h4 class="card-title">Engineering Quality and Mentorship</h4>
-            <p class="card-meta">Professional work · delivery practices</p>
-            <p class="card-body">Prototyped automated engineering quality checks and mentored software engineering interns, supporting more consistent development practices and helping engineers grow.</p>
-          </article>
-          <article class="card project-card">
-            <span class="card-eyebrow">AI + operations · award</span>
-            <h4 class="card-title">AI-Assisted Threat Detection</h4>
-            <p class="card-meta">Hackathon · People's Choice Award, 2023</p>
-            <p class="card-body">Co-developed an AI-assisted detection prototype recognized by hackathon participants with the People's Choice Award.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section id="publications" class="section">
-      <div class="container reveal">
-        <p class="section-label">04. publications</p>
-        <div class="section-title"><h2>Publications &amp; Research</h2></div>
-        <p class="lede">
-          Peer-reviewed and independent research on AI-assisted detection, automation,
-          identity systems, and the engineering challenges of applying AI to real workflows. Full list also on
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=wsowYJ4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-          and <a href="https://www.researchgate.net/profile/Emmanuel-Joshua-5" target="_blank" rel="noopener">ResearchGate</a>.
-        </p>
-        <div class="pub-list" style="margin-top: 2rem;">
-          <div class="pub-item">
-            <p class="pub-title">AI-Driven Threat Detection: Enhancing Cybersecurity Automation for Scalable Security Operations</p>
-            <p class="pub-meta">International Journal of Science and Research Archive, 2025 - DOI: 10.30574/ijsra.2025.14.3.0615</p>
-            <div class="pub-links">
-              <a href="https://journalijsra.com/content/ai-driven-threat-detection-enhancing-cybersecurity-automation-scalable-security-operations" target="_blank" rel="noopener">Read paper</a>
-            </div>
-          </div>
-          <div class="pub-item">
-            <p class="pub-title">AI-Driven Threat Intelligence System (AIDTIS): Leveraging Large Language Models for Automated Threat Research and Detection Development</p>
-            <p class="pub-meta">International Journal of Science and Research Archive, 2025</p>
-            <div class="pub-links">
-              <a href="https://journalijsra.com/content/ai-driven-threat-intelligence-system-aidtis-leveraging-large-language-models-automated" target="_blank" rel="noopener">Read paper</a>
-            </div>
-          </div>
-          <div class="pub-item">
-            <p class="pub-title">A Decentralized Privacy-Preserving and Scalable Blockchain-Based Identity Management System</p>
-            <p class="pub-meta">With P.O. Yusuf, A. Mai-Auduga, S.O. Yusuf, C.E. Yusuf - 2025</p>
-            <div class="pub-links">
-              <a href="https://www.researchgate.net/profile/Samuel-Yusuf-3/publication/388964626_A_decentralized_privacy-preserving_and_scalable_blockchain-based_identity_management_system" target="_blank" rel="noopener">Read paper</a>
-            </div>
-          </div>
-        </div>
-        <div class="hero-actions" style="margin-top: 1.5rem;">
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=wsowYJ4AAAAJ" target="_blank" rel="noopener" class="btn btn-ghost">See all publications on Google Scholar</a>
-        </div>
-      </div>
-    </section>
-    <section id="writing" class="section section-alt">
-      <div class="container reveal">
-        <p class="section-label">05. writing</p>
-        <div class="section-title"><h2>Writing</h2></div>
-        <p class="lede">
-          I write about software engineering, operations, data, automation, and what actually
-          breaks when systems scale beyond a demo. All of it is on
-          <a href="https://medium.com/@iamemmanueljoshua" target="_blank" rel="noopener">Medium</a>.
-        </p>
-        <div class="press-list" style="margin-top: 1.5rem;">
-          <div class="press-item">
-            <a href="https://medium.com/@iamemmanueljoshua/backbone-is-good-but-data-earns-trust-765c5aa2a094" target="_blank" rel="noopener">Backbone is good. But data earns trust.</a>
-            <span class="press-source">Jun 2025</span>
-          </div>
-          <div class="press-item">
-            <a href="https://medium.com/@iamemmanueljoshua/i-tried-writing-a-detection-and-accidentally-uncovered-my-own-ignorance-01ecd6bb6703" target="_blank" rel="noopener">Writing a Detection Broke My Brain (And Made Me Respect Security Engineers Forever)</a>
-            <span class="press-source">May 2025</span>
-          </div>
-          <div class="press-item">
-            <a href="https://medium.com/@iamemmanueljoshua/why-i-built-a-rate-limiter-lessons-from-alert-chaos-c0bf063cc2bd" target="_blank" rel="noopener">Why I Built a Rate Limiter: Lessons From Alert Chaos</a>
-            <span class="press-source">Apr 2025</span>
-          </div>
-          <div class="press-item">
-            <a href="https://medium.com/@iamemmanueljoshua/my-on-call-week-from-dreading-it-to-owning-it-8a4baccba19d" target="_blank" rel="noopener">My On-Call Week: From Dreading It to Owning It</a>
-            <span class="press-source">Feb 2025</span>
-          </div>
-        </div>
-        <div class="hero-actions" style="margin-top: 1.5rem;">
-          <a href="https://medium.com/@iamemmanueljoshua" target="_blank" rel="noopener" class="btn btn-ghost">See all articles on Medium</a>
-        </div>
-      </div>
-    </section>
-    <section id="press" class="section">
-      <div class="container reveal">
-        <p class="section-label">06. press &amp; recognition</p>
-        <div class="section-title"><h2>Press &amp; Recognition</h2></div>
-
-        <p class="lede">
-          Selected interviews, articles, awards, and memberships connected to my work across
-          software engineering, AI-enabled automation, research, and security-focused systems.
-        </p>
-
-        <h3 class="subsection-label">Press</h3>
-        <div class="press-list">
-          <div class="press-item">
-            <a href="https://medium.com/authority-magazine/staying-ahead-with-threat-intelligence-amazons-emmanuel-joshua-on-how-to-stay-informed-and-agile-a391582b0c9a" target="_blank" rel="noopener">Staying Ahead with Threat Intelligence</a>
-            <span class="press-source">Authority Magazine, 2025 - Interview</span>
-          </div>
-          <div class="press-item">
-            <a href="https://alltechmagazine.com/enhancing-cybersecurity-through-automation-and-ai-driven-intelligence/" target="_blank" rel="noopener">Enhancing Cybersecurity Through Automation and AI-Driven Intelligence</a>
-            <span class="press-source">AllTech Magazine, 2025 - Interview</span>
-          </div>
-          <div class="press-item">
-            <a href="https://www.cyberdefensemagazine.com/threat-research-is-broken-security-teams-need-automation-now/" target="_blank" rel="noopener">Threat Research Is Broken - Security Teams Need Automation Now</a>
-            <span class="press-source">Cyber Defense eMagazine, March 2025 - Authored</span>
-          </div>
-          <div class="press-item">
-            <a href="https://securityboulevard.com/2025/03/ai-vs-cybercriminals-who-wins-the-race-in-next-gen-threat-detection/" target="_blank" rel="noopener">AI vs. Cybercriminals: Who Wins the Race in Next-Gen Threat Detection?</a>
-            <span class="press-source">Security Boulevard, March 2025 - Authored</span>
-          </div>
-          <div class="press-item">
-            <a href="https://www.sitepronews.com/2025/05/19/threat-intelligence-automation-moving-beyond-ioc-collection/" target="_blank" rel="noopener">Threat Intelligence Automation: Moving Beyond IOC Collection</a>
-            <span class="press-source">SitePro News, May 2025 - Authored</span>
-          </div>
-        </div>
-
-        <h3 class="subsection-label">Recognition</h3>
-        <div class="tag-row">
-          <span class="tag">Judge, Globee Awards for Cybersecurity (2025 &amp; 2026)</span>
-          <span class="tag">Judge, Fortress Cybersecurity Awards (2025)</span>
-          <span class="tag magenta">Outstanding Undergraduate Student Award, TSU</span>
-          <span class="tag magenta">1st Place, NASA Poster Competition</span>
-        </div>
-
-        <h3 class="subsection-label" id="certifications">Certifications</h3>
-        <div class="card-grid">
-          <a class="card" href="https://cp.certmetrics.com/amazon/en/public/verify/credential/0cdc186e529a4797946c9c6f597f3992" target="_blank" rel="noopener">
-            <p class="card-title">AWS Certified AI Practitioner</p>
-            <p class="card-meta">Amazon Web Services · Issued December 2026 · Expires December 2029</p>
-            <span class="card-link">Verify credential &rarr;</span>
-          </a>
-        </div>
-
-        <h3 class="subsection-label">Professional memberships</h3>
-        <div class="tag-row">
-          <span class="tag">IEEE</span>
-          <span class="tag">ACM / SIGSAC</span>
-          <span class="tag">International Association of Engineers (IAENG)</span>
-          <span class="tag magenta">Cloud Security Alliance</span>
-          <span class="tag magenta">National Society of Black Engineers (NSBE)</span>
-        </div>
-      </div>
-    </section>
-    <section id="focus" class="section section-alt">
-      <div class="container reveal">
-        <p class="section-label">07. focus areas</p>
-        <div class="section-title"><h2>What I work on</h2></div>
-        <p class="lede section-intro">
-          I work at the intersection of AI platforms, applied AI solutions, security automation,
-          and software engineering.
-        </p>
-        <div class="card-grid focus-grid">
-          <div class="card">
-            <p class="card-title">AI Platform &amp; Solutions Engineering</p>
-            <p class="card-body">Building reusable AI capabilities and user-facing products with APIs, authentication, data storage, and practical workflows that solve real problems.</p>
-          </div>
-          <div class="card">
-            <p class="card-title">Agentic Workflows</p>
-            <p class="card-body">Designing systems that combine LLM reasoning, tool integrations, deterministic workflows, observability, human approvals, guardrails, and evaluation.</p>
-          </div>
-          <div class="card">
-            <p class="card-title">Backend &amp; Distributed Systems</p>
-            <p class="card-body">Designing resilient services, data models, and processing paths that hold up under real load and remain understandable during operations.</p>
-          </div>
-          <div class="card">
-            <p class="card-title">AWS &amp; Operational Reliability</p>
-            <p class="card-body">Building cloud applications with monitoring, alarms, logging, automation, and support tooling that help teams operate production systems confidently.</p>
-          </div>
-          <div class="card">
-            <p class="card-title">Security Automation &amp; Incident Response</p>
-            <p class="card-body">Connecting security event processing, detection workflows, incident investigation, remediation, and safeguards that help engineers respond confidently.</p>
-          </div>
-          <div class="card">
-            <p class="card-title">Research &amp; Technical Writing</p>
-            <p class="card-body">Turning engineering work into clear research, articles, and mentorship for people building software, AI systems, and security-focused platforms.</p>
-          </div>
-        </div>
-        <h3 class="subsection-label">Technical skills</h3>
-        <div class="tag-row">
-          <span class="tag">Python</span>
-          <span class="tag">TypeScript / JavaScript</span>
-          <span class="tag">AWS</span>
-          <span class="tag">APIs</span>
-          <span class="tag">Distributed systems</span>
-          <span class="tag">Large language models</span>
-          <span class="tag">Agentic AI development</span>
-          <span class="tag">LLM evaluation</span>
-          <span class="tag">AI safety</span>
-          <span class="tag">Security automation</span>
-          <span class="tag">Incident response</span>
-        </div>
-      </div>
-    </section>
-    <section id="contact" class="section">
-      <div class="container reveal">
-        <p class="section-label">08. contact</p>
-        <div class="section-title"><h2>Get in touch</h2></div>
-        <p class="lede">
-          Best reached by email. I'm always glad to talk software engineering, AI products, agentic systems, research, or interesting technical problems.
-        </p>
-        <div class="contact-grid">
-          <div class="contact-item">
-            <span class="label">Email</span>
-            <a href="mailto:iamemmanueljoshua@gmail.com">iamemmanueljoshua@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <span class="label">Location</span>
-            Austin, Texas
-          </div>
-          <div class="contact-item">
-            <span class="label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/iamemmanueljoshua/" target="_blank" rel="noopener">linkedin.com/in/iamemmanueljoshua</a>
-          </div>
-          <div class="contact-item">
-            <span class="label">GitHub</span>
-            <a href="https://github.com/iamemmanueljoshua" target="_blank" rel="noopener">github.com/iamemmanueljoshua</a>
-          </div>
-        </div>
-        <div class="hero-actions" style="margin-top: 2rem;">
-          <a href="mailto:iamemmanueljoshua@gmail.com" class="btn btn-primary">Email me</a>
-          <a href="assets/resume.pdf" class="btn btn-ghost" download>Download resume</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="footer">
-    <div class="container footer-content">
-      <p>&copy; 2026 Emmanuel Joshua. Say hi: <a href="mailto:iamemmanueljoshua@gmail.com">iamemmanueljoshua@gmail.com</a></p>
-      <a href="#hero" class="back-to-top" aria-label="Back to top">^ top</a>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js?v=20260918-3"></script>
-  <script src="assets/js/effects.js"></script>
-</body>
-</html>
-
+</body></html>
