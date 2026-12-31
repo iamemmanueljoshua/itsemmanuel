@@ -69,7 +69,7 @@ details p{max-width:63rem;font-size:1.597rem;line-height:2.36rem;padding-bottom:
 .research img{width:35.76rem;height:33.33rem}.research>div{width:47.64rem}
 #research{padding-bottom:5rem}
 #about{background:#ededeb}#about .wrap{min-height:56.94rem;padding-top:7.04rem}
-#about img{filter:grayscale(1);position:absolute;right:6.111rem;top:5.97rem;width:40.21rem;height:45.83rem}
+#about img{object-position:center bottom;filter:grayscale(1);position:absolute;right:6.111rem;top:5.97rem;width:40.21rem;height:45.83rem}
 #about p{font-size:1.667rem;color:#090909;margin-top:2rem;line-height:2.43rem}
 #about ul{margin-top:2.5rem;list-style:none;width:39.1rem}
 li{border-top:1px solid #c6c6c6;line-height:4.51rem}
