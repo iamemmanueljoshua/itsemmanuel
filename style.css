@@ -105,7 +105,7 @@ nav{height:18.14rem;z-index:2}.brand{width:42.56rem}
 #menu:before,#menu:after{content:'';position:absolute;right:0;top:18px;width:6.28rem;height:2px;background:white}
 #menu:after{top:27px}#menu[aria-expanded=true]:before{transform:translateY(5px) rotate(45deg)}#menu[aria-expanded=true]:after{transform:translateY(-4px) rotate(-45deg)}
 #links{display:none;position:absolute;inset:100% -5.582rem auto;background:#090909;padding:2rem 5.58rem 7rem;width:auto;margin:0}
-#menu[aria-expanded=true]+#links{display:grid}#links a{font-size:20px;padding:14px 0;border-top:1px solid #333}
+#menu[aria-expanded=true]+#links{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;align-content:start}#links a{font-size:20px;padding:14px 0;border-top:1px solid #333}
 .intro{top:20.78rem}h1{font-size:17.675rem;line-height:.921;margin-left:-.92rem}
 .intro p{font-size:3.955rem;line-height:5.58rem;margin:3.74rem 0 3.13rem}
 .actions{gap:11.6rem;font-size:3.72rem}.pill,.intro .pill{padding-inline:4.42rem;min-height:max(44px,10.7rem);font-size:max(14px,3.72rem)}
