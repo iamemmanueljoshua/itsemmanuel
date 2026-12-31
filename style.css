@@ -278,3 +278,4 @@ footer .actions{margin:clamp(20px,2rem,36px) 0 0;max-width:620px;border-block:1p
 footer .actions a{min-height:48px;display:inline-flex;align-items:center}
 footer .quick{margin:6px 0 0;color:#bbb}
 @media(max-width:900px){body:not(.sub) header .wrap{height:183rem}footer .actions{max-width:none}footer .actions a{font-size:clamp(14px,4rem,20px)}footer .bar{margin-top:4rem}}
+@media(max-width:900px){body:not(.sub) header .wrap{height:188.6rem}}
