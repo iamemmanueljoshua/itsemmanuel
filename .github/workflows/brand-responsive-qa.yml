@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/setup-node@v4
@@ -103,6 +103,41 @@ jobs:
             }
             await browser.close();
           }
+          // Create an upload-ready logo from the already deployed canonical icon.
+          const chromiumBrowser=await chromium.launch({headless:true});
+          const assetContext=await chromiumBrowser.newContext({viewport:{width:120,height:120},deviceScaleFactor:1});
+          const assetPage=await assetContext.newPage();
+          const image=await assetContext.request.get('https://echofocus.vercel.app/api/brand-icon/512');
+          if (!image.ok()) throw new Error('Brand icon HTTP '+image.status());
+          const encoded=(await image.body()).toString('base64');
+          const resized=await assetPage.evaluate(async data=>{
+            const img=new Image(); img.src='data:image/png;base64,'+data; await img.decode();
+            const canvas=document.createElement('canvas'); canvas.width=120;canvas.height=120;
+            canvas.getContext('2d').drawImage(img,0,0,120,120);
+            return canvas.toDataURL('image/png').split(',')[1];
+          },encoded);
+          const png=Buffer.from(resized,'base64');
+          if (png.length>1048576||png.readUInt32BE(16)!==120||png.readUInt32BE(20)!==120) throw new Error('Invalid upload logo size or dimensions');
+          await fs.writeFile('screenshots/echofocus-google-oauth-logo-120.png',png);
+          console.log('OAUTH LOGO: 120x120 PNG '+png.length+' bytes');
+          const auth=await assetContext.request.get('https://echofocus.vercel.app/api/auth/providers');
+          const provider=auth.ok()?(await auth.json()).google:null;
+          if (!provider) console.log('OAUTH PROVIDER CHECK: Google provider not returned, HTTP '+auth.status());
+          else {
+            console.log('OAUTH PROVIDER CHECK: Google provider configured');
+            const sign=await assetContext.newPage();
+            await sign.goto('https://echofocus.vercel.app/signin',{waitUntil:'domcontentloaded'});
+            await sign.route('https://accounts.google.com/**',route=>route.abort());
+            try {
+              const request=sign.waitForRequest(r=>new URL(r.url()).hostname==='accounts.google.com',{timeout:12000});
+              await sign.getByRole('button',{name:'Continue with Google'}).click({timeout:10000});
+              const target=new URL((await request).url());
+              const redirect=target.searchParams.get('redirect_uri');
+              console.log('OAUTH REDIRECT CHECK: '+target.origin+target.pathname+' redirect_uri_valid='+Boolean(redirect&&new URL(redirect).origin==='https://echofocus.vercel.app'));
+            } catch(error) { console.log('OAUTH REDIRECT CHECK: not established before authentication; actual login not exercised'); }
+          }
+          await assetContext.close();
+          await chromiumBrowser.close();
           await fs.writeFile('screenshots/results.json',JSON.stringify(results,null,2));
           const passed=results.filter(x=>x.issues.length===0).length;
           console.log('SUMMARY '+passed+'/'+results.length+' checks passed');
