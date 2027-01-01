@@ -91,8 +91,9 @@ jobs:
                 if (spec.preview) {
                   const figure=page.locator('.live-preview img'); await figure.scrollIntoViewIfNeeded(); await figure.evaluate(img=>img.decode()).catch(()=>{});
                   if (!(await figure.evaluate(img=>img.complete&&img.naturalWidth>0))) issues.push('App screenshot did not load');
-                  const link=page.locator('a[href="https://echofocus.vercel.app/"]').first();
+                  const link=page.getByRole('link',{name:/Open EchoFocus/i}).first();
                   if (!(await link.isVisible())) issues.push('Open EchoFocus link is missing');
+                  else { const to=await link.evaluate(a=>a.href); if(new URL(to).origin!=='https://echofocus.vercel.app'||new URL(to).pathname!=='/') issues.push('Incorrect Open EchoFocus destination '+to); else console.log('SOFTLAB LAUNCH LINK '+mode.id+' '+theme+' '+to); }
                 }
                 if (errors.length) issues.push('Page errors: '+errors.join(' | '));
                 await page.screenshot({path:'screenshots/'+spec.id+'-'+mode.id+'-'+theme+'.png',fullPage:true});
@@ -135,6 +136,32 @@ jobs:
               const redirect=target.searchParams.get('redirect_uri');
               console.log('OAUTH REDIRECT CHECK: '+target.origin+target.pathname+' redirect_uri_valid='+Boolean(redirect&&new URL(redirect).origin==='https://echofocus.vercel.app'));
             } catch(error) { console.log('OAUTH REDIRECT CHECK: not established before authentication; actual login not exercised'); }
+          }
+          // Visual evidence encoded in compact chunks to permit review without a local checkout.
+          const visualPage=await assetContext.newPage();
+          const emit=async(name,bytes)=>{
+            const b64=bytes.toString('base64');
+            const image=await visualPage.evaluate(async({base64,name})=>{
+              const img=new Image();img.src='data:image/'+(name.includes('asset')?'jpeg':'png')+';base64,'+base64;await img.decode();
+              const maxW=name.includes('asset')?750:480;
+              const cropH=name.includes('asset')?img.height:Math.min(img.height,img.width<600?844:900);
+              const scale=Math.min(1,maxW/img.width);
+              const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(cropH*scale);
+              canvas.getContext('2d').drawImage(img,0,0,img.width,cropH,0,0,canvas.width,canvas.height);
+              return canvas.toDataURL('image/jpeg',.62).split(',')[1];
+            },{base64:b64,name});
+            for(let i=0;i<image.length;i+=3000)console.log('VISUAL '+name+' '+(i/3000)+' '+image.slice(i,i+3000));
+          };
+          for(const [name,url] of [
+            ['softlab-card-asset','https://madebysoftlab.com/assets/c9604b5c05fb35ef.jpg'],
+            ['softlab-create-asset','https://madebysoftlab.com/assets/echofocus-live-create.jpg']]){
+            const res=await assetContext.request.get(url);if(res.ok())await emit(name,await res.body());
+          }
+          for(const id of ['echo-home','echo-signin','softlab-echo','portfolio-home']){
+            for(const device of ['desktop','mobile-webkit'])for(const theme of ['light','dark']){
+              const name=id+'-'+device+'-'+theme; const file=await fs.readFile('screenshots/'+name+'.png').catch(()=>null);
+              if(file)await emit(name,file);
+            }
           }
           await assetContext.close();
           await chromiumBrowser.close();
