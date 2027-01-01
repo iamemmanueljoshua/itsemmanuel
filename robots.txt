@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://itsemmanuel.com/sitemap.xml
