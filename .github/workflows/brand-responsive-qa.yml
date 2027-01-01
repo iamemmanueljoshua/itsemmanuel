@@ -1,0 +1,118 @@
+name: Public brand responsive QA
+on:
+  push:
+    branches: ["qa/echofocus-brand-responsive"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Read-only cross-site checks
+        run: |
+          mkdir -p screenshots
+          cat > brand-qa.mjs <<'JS'
+          import { chromium, webkit, devices } from 'playwright';
+          import fs from 'node:fs/promises';
+          const pages = [
+            { id:'echo-home', url:'https://echofocus.vercel.app/', family:'echo', mark:true },
+            { id:'echo-signin', url:'https://echofocus.vercel.app/signin', family:'echo', mark:true },
+            { id:'softlab-home', url:'https://madebysoftlab.com/', family:'softlab', card:true },
+            { id:'softlab-products', url:'https://madebysoftlab.com/products/', family:'softlab', card:true },
+            { id:'softlab-echo', url:'https://madebysoftlab.com/products/echofocus/', family:'softlab', preview:true },
+            { id:'portfolio-home', url:'https://itsemmanuel.com/', family:'portfolio', mark:true },
+            { id:'portfolio-projects', url:'https://itsemmanuel.com/projects.html', family:'portfolio' }
+          ];
+          const matrix = [
+            { id:'desktop', browser:chromium, options:{viewport:{width:1440,height:900}} },
+            { id:'mobile-webkit', browser:webkit, options:{...devices['iPhone 13']} }
+          ];
+          const results = [];
+          for (const mode of matrix) {
+            const browser = await mode.browser.launch({headless:true});
+            for (const spec of pages) for (const theme of ['light','dark']) {
+              const context = await browser.newContext({...mode.options,colorScheme:theme});
+              const page = await context.newPage();
+              const issues = [];
+              const errors = [];
+              page.on('pageerror',error=>errors.push(String(error).slice(0,240)));
+              try {
+                const response = await page.goto(spec.url,{waitUntil:'domcontentloaded',timeout:30000});
+                if (!response?.ok()) issues.push('HTTP '+response?.status());
+                await page.locator('body').waitFor({state:'visible',timeout:10000});
+                await page.evaluate(()=>document.fonts.ready).catch(()=>{});
+                await page.waitForTimeout(650);
+                const selector = spec.family==='echo' ? 'button[aria-label^="Switch to"][aria-label$="theme"]' :
+                  spec.family==='softlab' ? '.theme-toggle' : '#appearance';
+                const toggle = page.locator(selector).first();
+                const current = () => page.evaluate(family=>{
+                  const root=document.documentElement;
+                  if (family==='portfolio') return root.classList.contains('dark')?'dark':'light';
+                  return root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+                }, spec.family);
+                const canToggle=await toggle.isVisible();
+                if ((await current())!==theme && canToggle) { await toggle.click(); await page.waitForTimeout(180); }
+                if ((await current())!==theme) issues.push('Requested theme not active');
+                if (canToggle) {
+                  await toggle.click(); await page.waitForTimeout(180);
+                  if ((await current())===theme) issues.push('Theme toggle did not change mode');
+                  await toggle.click(); await page.waitForTimeout(180);
+                  if ((await current())!==theme) issues.push('Theme toggle did not restore mode');
+                  await page.reload({waitUntil:'domcontentloaded'}); await page.waitForTimeout(350);
+                  if ((await current())!==theme) issues.push('Theme not persisted after reload');
+                }
+                const snapshot=await page.evaluate(()=>{
+                  const root=document.documentElement; const body=document.body;
+                  const marks=[...document.querySelectorAll('svg path[d^="M3 9H20"]')];
+                  return {width:root.clientWidth,scrollWidth:Math.max(root.scrollWidth,body.scrollWidth),visibleMarks:marks.filter(m=>{const r=m.getBoundingClientRect();return r.width>0&&r.height>0}).length,
+                    theme:root.dataset.theme||root.className,background:getComputedStyle(body).backgroundColor,
+                    brokenImages:[...document.images].filter(x=>x.complete&&x.naturalWidth===0&&x.getBoundingClientRect().width>0).map(x=>x.getAttribute('src'))};
+                });
+                if (snapshot.scrollWidth>snapshot.width+2) issues.push('Horizontal overflow '+(snapshot.scrollWidth-snapshot.width)+'px');
+                if (spec.mark&&!snapshot.visibleMarks) issues.push('Approved mark not visible');
+                if (snapshot.brokenImages.length) issues.push('Broken visible images: '+snapshot.brokenImages.join(', '));
+                if (spec.card) {
+                  const card=page.locator('.echoart'); if (!(await card.isVisible())) issues.push('EchoFocus card is not visible');
+                  else {
+                    const bg=await card.evaluate(el=>getComputedStyle(el).backgroundImage);
+                    const asset=bg.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+                    if (!asset) issues.push('EchoFocus card has no background image');
+                    else { const a=await context.request.get(new URL(asset,spec.url).toString()); if(!a.ok()) issues.push('Card art HTTP '+a.status()); }
+                  }
+                }
+                if (spec.preview) {
+                  const figure=page.locator('.live-preview img'); await figure.scrollIntoViewIfNeeded(); await figure.evaluate(img=>img.decode()).catch(()=>{});
+                  if (!(await figure.evaluate(img=>img.complete&&img.naturalWidth>0))) issues.push('App screenshot did not load');
+                  const link=page.locator('a[href="https://echofocus.vercel.app/"]').first();
+                  if (!(await link.isVisible())) issues.push('Open EchoFocus link is missing');
+                }
+                if (errors.length) issues.push('Page errors: '+errors.join(' | '));
+                await page.screenshot({path:'screenshots/'+spec.id+'-'+mode.id+'-'+theme+'.png',fullPage:true});
+                results.push({page:spec.id,device:mode.id,theme,canToggle,snapshot,issues});
+              } catch(error) { issues.push(String(error).slice(0,350)); results.push({page:spec.id,device:mode.id,theme,issues}); }
+              await context.close();
+              console.log(JSON.stringify(results.at(-1)));
+            }
+            await browser.close();
+          }
+          await fs.writeFile('screenshots/results.json',JSON.stringify(results,null,2));
+          const passed=results.filter(x=>x.issues.length===0).length;
+          console.log('SUMMARY '+passed+'/'+results.length+' checks passed');
+          if (passed!==results.length) process.exitCode=1;
+          JS
+          node brand-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brand-responsive-evidence
+          path: screenshots/
+          retention-days: 7
+          if-no-files-found: warn
