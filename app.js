@@ -54,7 +54,10 @@ rate.onclick=()=>{if(active)demo();speed=speed===1?1.25:speed===1.25?1.5:1;rate.
 window.addEventListener('pagehide',()=>{if(active)demo()})
 
 }const theme=$('theme')
+const appearance=$('appearance')
+appearance?.addEventListener('click',()=>theme.click())
 function applyTheme(enabled){
+ appearance?.setAttribute('aria-label',enabled?'Switch to light mode':'Switch to dark mode')
  document.documentElement.classList.toggle('dark',enabled)
  theme.setAttribute('aria-pressed',String(enabled))
 }

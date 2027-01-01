@@ -279,3 +279,18 @@ footer .actions a{min-height:48px;display:inline-flex;align-items:center}
 footer .quick{margin:6px 0 0;color:#bbb}
 @media(max-width:900px){body:not(.sub) header .wrap{height:183rem}footer .actions{max-width:none}footer .actions a{font-size:clamp(14px,4rem,20px)}footer .bar{margin-top:4rem}}
 @media(max-width:900px){body:not(.sub) header .wrap{height:188.6rem}}
+
+/* Keep theme controls accessible from either end of each page. */
+#appearance{display:grid;place-items:center;width:44px;height:44px;flex:none;margin-left:auto;margin-right:12px;border-radius:50%;color:white}
+#appearance:hover{background:#292929}
+#appearance .sun,.dark #appearance .moon{display:none}
+.dark #appearance .sun{display:block}
+.intro .mail{gap:.55em}
+.mail svg{color:#ff554d}
+@media(min-width:901px) and (max-width:1150px){#links{gap:1.25rem}nav{font-size:14px}}
+@media(max-width:900px){
+ #appearance{margin-right:0}
+ #menu{width:44px}
+ .intro .actions{gap:clamp(16px,8vw,54px)}
+ .intro .position{font-size:max(14px,3.92rem);line-height:1.43}
+}
